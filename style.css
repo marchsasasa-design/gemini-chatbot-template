@@ -310,3 +310,142 @@ body {
     .intro-cards-grid { grid-template-columns: 1fr; }
     .welcome-screen { margin: 1rem auto; }
 }
+.jelly-avatar {
+    width: 68px;
+    height: 68px;
+    min-width: 68px;
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    animation: jelly-float 2.5s ease-in-out infinite;
+}
+
+.jelly-head {
+    width: 54px;
+    height: 40px;
+    position: relative;
+
+    border-radius: 50% 50% 38% 38%;
+
+    background: linear-gradient(
+        145deg,
+        #fff0fa 0%,
+        #ffb9df 40%,
+        #c99aff 100%
+    );
+
+    box-shadow:
+        inset 4px 4px 9px rgba(255,255,255,.9),
+        inset -4px -5px 9px rgba(174,110,220,.3),
+        0 5px 15px rgba(205,130,235,.3);
+}
+
+.jelly-eye {
+    position: absolute;
+    top: 17px;
+
+    width: 5px;
+    height: 7px;
+
+    background: #54385f;
+    border-radius: 50%;
+}
+
+.jelly-eye.left {
+    left: 15px;
+}
+
+.jelly-eye.right {
+    right: 15px;
+}
+
+.jelly-cheek {
+    position: absolute;
+    top: 26px;
+
+    width: 9px;
+    height: 5px;
+
+    background: #ff82b8;
+    border-radius: 50%;
+    filter: blur(1px);
+}
+
+.jelly-cheek.left {
+    left: 6px;
+}
+
+.jelly-cheek.right {
+    right: 6px;
+}
+
+.jelly-mouth {
+    position: absolute;
+    left: 24px;
+    top: 27px;
+
+    width: 6px;
+    height: 4px;
+
+    border-bottom: 2px solid #70436e;
+    border-radius: 50%;
+}
+
+.jelly-tentacles {
+    display: flex;
+    gap: 5px;
+    margin-top: -1px;
+}
+
+.jelly-tentacles i {
+    width: 6px;
+    height: 14px;
+
+    display: block;
+
+    background: linear-gradient(
+        180deg,
+        #d9a5ff,
+        #ffb6df
+    );
+
+    border-radius: 0 0 8px 8px;
+
+    animation: jelly-wave 1s ease-in-out infinite alternate;
+}
+
+.jelly-tentacles i:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.jelly-tentacles i:nth-child(3) {
+    animation-delay: .4s;
+}
+
+.jelly-tentacles i:nth-child(4) {
+    animation-delay: .6s;
+}
+
+@keyframes jelly-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes jelly-wave {
+    from {
+        transform: rotate(-12deg);
+    }
+
+    to {
+        transform: rotate(12deg);
+    }
+}
